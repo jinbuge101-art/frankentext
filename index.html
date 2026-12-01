@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrankenText — The Monster Telegraph Office</title>
+<style>
+  :root{
+    --bg:#0b0f0a; --panel:#131a12; --panel2:#0e130d; --ink:#d8e6c3; --dim:#8fa37c;
+    --volt:#b6ff3c; --volt-dim:#5d8a1e; --brass:#c9a227; --blood:#ff5252; --line:#2a3a24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #1a2b14 0%, var(--bg) 55%);color:var(--ink);
+       font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+  header{text-align:center;padding:34px 16px 8px}
+  h1{margin:0;font-size:clamp(30px,6vw,54px);letter-spacing:2px;color:var(--volt);
+     text-shadow:0 0 18px rgba(182,255,60,.45), 2px 2px 0 #20300f}
+  h1 .bolt{color:var(--brass);text-shadow:none}
+  .sub{color:var(--dim);font-style:italic;margin-top:8px;font-size:clamp(13px,2.4vw,17px)}
+  .badge{display:inline-block;margin-top:12px;border:1px dashed var(--volt-dim);color:var(--volt);
+         padding:4px 12px;border-radius:20px;font-size:12px;letter-spacing:2px}
+  main{max-width:980px;margin:0 auto;padding:18px 14px 40px;display:grid;gap:18px}
+  section{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);
+          border-radius:10px;padding:18px;position:relative}
+  section::before,section::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;
+          background:radial-gradient(circle at 35% 35%, #e8e2c8, var(--brass) 60%, #6b5510);top:10px}
+  section::before{left:10px} section::after{right:10px}
+  h2{margin:2px 0 12px;font-size:20px;color:var(--brass);letter-spacing:1px}
+  h2 small{color:var(--dim);font-size:13px;font-weight:normal;font-style:italic;margin-left:8px}
+  textarea,input[type=text]{width:100%;background:#0a0d09;color:var(--ink);border:1px solid var(--line);
+          border-radius:6px;padding:10px;font-family:'Courier New',monospace;font-size:16px}
+  textarea{resize:vertical;min-height:56px}
+  button{background:#1d2b16;color:var(--volt);border:1px solid var(--volt-dim);border-radius:6px;
+         padding:10px 16px;font-family:inherit;font-size:15px;cursor:pointer;letter-spacing:.5px}
+  button:hover{background:#273a1c;box-shadow:0 0 12px rgba(182,255,60,.25)}
+  button:active{transform:translateY(1px)}
+  button.brass{background:#2b230a;color:var(--brass);border-color:#7a6414}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .lamp{width:26px;height:26px;border-radius:50%;background:#1a2413;border:2px solid var(--volt-dim);
+        display:inline-block;vertical-align:middle;transition:background .05s, box-shadow .05s}
+  .lamp.on{background:var(--volt);box-shadow:0 0 26px 8px rgba(182,255,60,.75)}
+  .tape{margin-top:12px;background:#efe8cf;color:#2a2413;font-family:'Courier New',monospace;font-weight:bold;
+        padding:12px 14px;border-radius:3px;min-height:48px;letter-spacing:3px;font-size:18px;word-break:break-all;
+        box-shadow:inset 0 0 24px rgba(120,90,20,.35)}
+  .status{color:var(--dim);font-family:'Courier New',monospace;font-size:13px;margin-top:8px;min-height:18px}
+  #key-btn{width:100%;padding:26px;font-size:20px;border-radius:50px;background:radial-gradient(circle at 50% 35%, #3a4d20, #1d2b16);
+           user-select:none;-webkit-user-select:none;touch-action:none}
+  #key-btn.held{background:radial-gradient(circle at 50% 35%, #6f9c2e, #2b4216);box-shadow:0 0 30px rgba(182,255,60,.5)}
+  .big-out{font-family:'Courier New',monospace;font-size:20px;letter-spacing:2px;min-height:30px;color:#fff;word-break:break-all}
+  .chart{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px;margin-top:6px}
+  .cell{border:1px solid var(--line);border-radius:6px;padding:8px 4px;text-align:center;cursor:pointer;background:#0d120c}
+  .cell:hover{border-color:var(--volt-dim);background:#16200f}
+  .cell b{display:block;font-size:17px;color:var(--ink)}
+  .cell span{font-family:'Courier New',monospace;color:var(--volt);font-size:14px;letter-spacing:1px}
+  .outbox{background:#0a0d09;border:1px dashed var(--volt-dim);border-radius:6px;padding:14px;min-height:58px;
+          font-size:18px;line-height:1.5;word-break:break-word}
+  footer{text-align:center;color:var(--dim);font-size:13px;padding:0 16px 34px;font-style:italic}
+  label{font-size:13px;color:var(--dim)}
+  input[type=range]{accent-color:var(--volt-dim)}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="bolt">⚡</span> FrankenText <span class="bolt">⚡</span></h1>
+  <div class="sub">The Monster Telegraph Office — three dead ways to talk, stitched back to life:<br>
+  the Morse telegraph (1844) × the typewriter age × the modern chat box.</div>
+  <div class="badge">KIROWEEN 2026 · FRANKENSTEIN CATEGORY · FULLY OFFLINE</div>
+</header>
+<main>
+
+  <section>
+    <h2>1 · Transmit by Telegraph <small>your words, sent the 1844 way — light, sound and ticker tape</small></h2>
+    <textarea id="msg-input">HELLO KIROWEEN</textarea>
+    <div class="row">
+      <button id="transmit-btn">⚡ Transmit</button>
+      <button id="stop-btn" class="brass">Cut the wire</button>
+      <span class="lamp" id="lamp"></span>
+      <label>Speed <input type="range" id="wpm" min="8" max="30" value="16"> <span id="wpm-val">16</span> wpm</label>
+    </div>
+    <div class="tape" id="tape">— the tape is blank, doctor —</div>
+    <div class="status" id="tx-status">Wire idle.</div>
+  </section>
+
+  <section>
+    <h2>2 · The Telegraph Key <small>no keyboard heroics — hold the brass key and speak in dots and dashes yourself</small></h2>
+    <button id="key-btn">HOLD THE KEY</button>
+    <div class="row">
+      <div>Current letter: <b class="big-out" id="key-buffer"></b></div>
+      <button id="key-clear" class="brass">Clear</button>
+    </div>
+    <div class="status">Short press = dot · long press = dash · pause to finish a letter · longer pause for a space. Holding SPACE works too.</div>
+    <div class="outbox" id="key-output">…listening…</div>
+  </section>
+
+  <section>
+    <h2>3 · Stitch It, Doctor! <small>one message, three monster bodies</small></h2>
+    <div class="row">
+      <button id="stitch-telegram">✂ Telegram body</button>
+      <button id="stitch-gothic">✂ Gothic body</button>
+      <button id="stitch-monster">✂ Monster body</button>
+      <button id="stitch-copy" class="brass">Copy the creature</button>
+    </div>
+    <div class="outbox" id="stitch-output">Choose a body for the text in panel 1…</div>
+    <div class="status" id="stitch-note"></div>
+  </section>
+
+  <section>
+    <h2>4 · Decode a Wire <small>paste Morse here — dots, dashes, spaces between letters, / between words</small></h2>
+    <input type="text" id="morse-input" value="-.- .. .-. --- .-- . . -.">
+    <div class="row">
+      <button id="decode-btn">⚗ Decode</button>
+      <button id="sample-btn" class="brass">Load an SOS</button>
+    </div>
+    <div class="outbox" id="decode-output">…</div>
+  </section>
+
+  <section>
+    <h2>5 · The Code Chart <small>tap any cell to hear it on the wire</small></h2>
+    <div class="chart" id="chart"></div>
+  </section>
+
+</main>
+<footer>
+  FrankenText runs entirely in your browser. No server, no account, no network — the monster never phones home.<br>
+  Built spec-first with Kiro (steering + specs live in the repo's /.kiro folder) for Kiroween 2026. MIT License.
+</footer>
+
+<script>
+"use strict";
+const MORSE = {A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----.", ".":".-.-.-", ",":"--..--", "?":"..--..", "!":"-.-.--", ":":"---...", "'":".----.", "-":"-....-", "/":"-..-."};
+const REV = {}; for (const k in MORSE) REV[MORSE[k]] = k;
+
+/* ---------- audio ---------- */
+let actx = null, osc = null, gain = null;
+function audioOn(){
+  if (actx) { if (actx.state === "suspended") actx.resume(); return; }
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  osc = actx.createOscillator(); gain = actx.createGain();
+  osc.frequency.value = 620; osc.type = "sine";
+  gain.gain.value = 0; osc.connect(gain); gain.connect(actx.destination); osc.start();
+}
+function beep(onOff){ if (!actx) return; gain.gain.setTargetAtTime(onOff ? 0.12 : 0, actx.currentTime, 0.005); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- lamp ---------- */
+const lamp = document.getElementById("lamp");
+function lampOn(v){ lamp.classList.toggle("on", v); beep(v); }
+
+/* ---------- transmit ---------- */
+let txToken = 0;
+const tape = document.getElementById("tape"), txStatus = document.getElementById("tx-status");
+document.getElementById("wpm").addEventListener("input", e => document.getElementById("wpm-val").textContent = e.target.value);
+document.getElementById("stop-btn").addEventListener("click", () => { txToken++; lampOn(false); txStatus.textContent = "Wire cut by the doctor."; });
+
+async function playPattern(code, unit, token){
+  for (const sym of code){
+    if (token !== txToken) return false;
+    lampOn(true); await sleep(sym === "." ? unit : unit * 3); lampOn(false);
+    if (token !== txToken) return false;
+    await sleep(unit);
+  }
+  return true;
+}
+
+document.getElementById("transmit-btn").addEventListener("click", async () => {
+  audioOn();
+  const token = ++txToken;
+  const raw = document.getElementById("msg-input").value.toUpperCase();
+  const wpm = +document.getElementById("wpm").value, unit = 1200 / wpm;
+  tape.textContent = ""; let sent = 0, skipped = [];
+  const chars = [...raw];
+  for (let i = 0; i < chars.length; i++){
+    if (token !== txToken) return;
+    const ch = chars[i];
+    if (ch === " "){ tape.textContent += "  /  "; await sleep(unit * 7); continue; }
+    const code = MORSE[ch];
+    if (!code){ skipped.push(ch); continue; }
+    txStatus.textContent = "Sending " + (i + 1) + " / " + chars.length + " — " + ch + "  (" + code + ")";
+    tape.textContent += code + " ";
+    if (!await playPattern(code, unit, token)) return;
+    sent++; await sleep(unit * 2);
+  }
+  lampOn(false);
+  txStatus.textContent = "Transmission complete. " + sent + " characters sent by wire." +
+    (skipped.length ? " Skipped (no Morse body exists): " + skipped.join(" ") : "");
+});
+
+/* ---------- telegraph key ---------- */
+const keyBtn = document.getElementById("key-btn"), keyOut = document.getElementById("key-output"),
+      keyBufEl = document.getElementById("key-buffer");
+let keyDownAt = 0, keyBuf = "", keyText = "", letterTimer = null, wordTimer = null, keyHeld = false;
+function flushLetter(){
+  if (!keyBuf) return;
+  keyText += REV[keyBuf] || "�"; keyBuf = ""; keyBufEl.textContent = "";
+  keyOut.textContent = keyText || "…listening…";
+  clearTimeout(wordTimer);
+  wordTimer = setTimeout(() => { if (keyText && !keyText.endsWith(" ")) { keyText += " "; keyOut.textContent = keyText; } }, 900);
+}
+function keyDown(){
+  if (keyHeld) return; keyHeld = true; audioOn(); lampOn(true); keyBtn.classList.add("held");
+  keyDownAt = Date.now(); clearTimeout(letterTimer); clearTimeout(wordTimer);
+}
+function keyUp(){
+  if (!keyHeld) return; keyHeld = false; lampOn(false); keyBtn.classList.remove("held");
+  const d = Date.now() - keyDownAt;
+  keyBuf += d < 250 ? "." : "-"; keyBufEl.textContent = keyBuf;
+  clearTimeout(letterTimer); letterTimer = setTimeout(flushLetter, 700);
+}
+keyBtn.addEventListener("pointerdown", e => { e.preventDefault(); keyDown(); });
+window.addEventListener("pointerup", keyUp);
+window.addEventListener("keydown", e => { if (e.code === "Space" && !e.repeat && document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") { e.preventDefault(); keyDown(); } });
+window.addEventListener("keyup", e => { if (e.code === "Space") keyUp(); });
+document.getElementById("key-clear").addEventListener("click", () => { keyText = ""; keyBuf = ""; keyBufEl.textContent = ""; keyOut.textContent = "…listening…"; });
+
+/* ---------- stitch styles ---------- */
+const stitchOut = document.getElementById("stitch-output"), stitchNote = document.getElementById("stitch-note");
+function sourceText(){ return document.getElementById("msg-input").value; }
+document.getElementById("stitch-telegram").addEventListener("click", () => {
+  let t = sourceText().toUpperCase().replace(/\./g, " STOP ").replace(/[^A-Z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  if (!t.endsWith("STOP")) t += " STOP";
+  const words = t.split(" ").length;
+  stitchOut.textContent = t;
+  stitchNote.textContent = "Telegram body: " + words + " words. At 1844 rates (10¢ a word) the graveyard owes $" + (words * 0.10).toFixed(2) + ".";
+});
+const FRAK_L = {a:"𝔞",b:"𝔟",c:"𝔠",d:"𝔡",e:"𝔢",f:"𝔣",g:"𝔤",h:"𝔥",i:"𝔦",j:"𝔧",k:"𝔨",l:"𝔩",m:"𝔪",n:"𝔫",o:"𝔬",p:"𝔭",q:"𝔮",r:"𝔯",s:"𝔰",t:"𝔱",u:"𝔲",v:"𝔳",w:"𝔴",x:"𝔵",y:"𝔶",z:"𝔷"};
+const FRAK_U = {A:"𝔄",B:"𝔅",C:"ℭ",D:"𝔇",E:"𝔈",F:"𝔉",G:"𝔊",H:"ℌ",I:"ℑ",J:"𝔍",K:"𝔎",L:"𝔏",M:"𝔐",N:"𝔑",O:"𝔒",P:"𝔓",Q:"𝔔",R:"ℜ",S:"𝔖",T:"𝔗",U:"𝔘",V:"𝔙",W:"𝔚",X:"𝔛",Y:"𝔜",Z:"ℨ"};
+document.getElementById("stitch-gothic").addEventListener("click", () => {
+  stitchOut.textContent = [...sourceText()].map(c => FRAK_L[c] || FRAK_U[c] || c).join("");
+  stitchNote.textContent = "Gothic body: every letter re-stitched in blackletter. It reads the same — it just haunts better.";
+});
+const SWAPS = {hello:"greetings mortal", hi:"greetings mortal", friend:"fiend", friends:"fiends", good:"ghoulish", night:"fright", love:"lurk", happy:"haunted", yes:"yesss", you:"thou", your:"thy", thanks:"dark thanks", thank:"dark thank", world:"underworld", people:"spirits", home:"crypt", day:"dark", light:"moonlight", party:"séance"};
+document.getElementById("stitch-monster").addEventListener("click", () => {
+  let t = sourceText().replace(/[A-Za-z]+/g, w => {
+    const s = SWAPS[w.toLowerCase()]; return s || w;
+  });
+  t = [...t].map((c, i) => i % 2 ? c.toLowerCase() : c.toUpperCase()).join("");
+  stitchOut.textContent = "IT'S ALIVE! " + t;
+  stitchNote.textContent = "Monster body: friendly words swapped for fiendish ones, then the whole creature was taught to sHoUt and whisper at once.";
+});
+document.getElementById("stitch-copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(stitchOut.textContent); stitchNote.textContent = "Copied. The creature walks."; }
+  catch(e){ stitchNote.textContent = "Clipboard refused — select the text and copy it by hand."; }
+});
+
+/* ---------- decode ---------- */
+function decodeMorse(s){
+  return s.trim().split(/\s*\/\s*/).map(word =>
+    word.trim().split(/\s+/).filter(Boolean).map(code => REV[code] || "�").join("")
+  ).join(" ");
+}
+document.getElementById("decode-btn").addEventListener("click", () => {
+  document.getElementById("decode-output").textContent = decodeMorse(document.getElementById("morse-input").value) || "…";
+});
+document.getElementById("sample-btn").addEventListener("click", () => {
+  document.getElementById("morse-input").value = "... --- ...";
+  document.getElementById("decode-output").textContent = decodeMorse("... --- ...");
+});
+
+/* ---------- chart ---------- */
+const chart = document.getElementById("chart");
+Object.keys(MORSE).filter(k => /[A-Z0-9]/.test(k)).forEach(k => {
+  const d = document.createElement("div"); d.className = "cell";
+  d.innerHTML = "<b>" + k + "</b><span>" + MORSE[k] + "</span>";
+  d.title = "Hear " + k;
+  d.addEventListener("click", async () => { audioOn(); const t = ++txToken; await playPattern(MORSE[k], 60, t); lampOn(false); });
+  chart.appendChild(d);
+});
+</script>
+</body>
+</html>
